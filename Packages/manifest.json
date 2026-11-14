@@ -1,5 +1,8 @@
 {
   "dependencies": {
+    "com.unity.2d.animation": "16.0.1",
+    "com.unity.2d.psdimporter": "15.0.1",
+    "com.unity.2d.tilemap.extras": "9.0.1",
     "com.unity.ai.assistant": "2.20.0-pre.1",
     "com.unity.ai.inference": "2.6.1",
     "com.unity.ai.navigation": "2.0.14",
