@@ -72,6 +72,43 @@ public class Inventory : MonoBehaviour
         OnChanged?.Invoke();
     }
 
+    // Moves `amount` items from slot `from` onto slot `to` (used by drag and drop).
+    // Empty target: the items move. Same item: they stack up to maxStack.
+    // Different item: whole stacks swap; a partial (split) drag onto another item does nothing.
+    // Returns true if anything changed.
+    public bool Move(int from, int to, int amount = int.MaxValue)
+    {
+        if (from == to || !Valid(from) || !Valid(to)) return false;
+        var src = slots[from];
+        if (src == null || src.item == null) return false;
+        amount = Mathf.Clamp(amount, 1, src.count);
+        var dst = slots[to];
+
+        if (dst == null || dst.item == null)
+        {
+            if (amount == src.count) { slots[to] = src; slots[from] = null; }
+            else { slots[to] = new ItemStack { item = src.item, count = amount }; src.count -= amount; }
+        }
+        else if (dst.item == src.item)
+        {
+            int add = Mathf.Min(amount, src.item.maxStack - dst.count);
+            if (add <= 0) return false;
+            dst.count += add;
+            src.count -= add;
+            if (src.count <= 0) slots[from] = null;
+        }
+        else if (amount == src.count)
+        {
+            (slots[from], slots[to]) = (dst, src);
+        }
+        else return false;
+
+        OnChanged?.Invoke();
+        return true;
+    }
+
+    bool Valid(int i) => slots != null && i >= 0 && i < slots.Length;
+
     //right click Add Item
     [ContextMenu("Add Test Item")]
     void AddTestItem()

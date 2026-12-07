@@ -8,6 +8,7 @@ public class UIScreens : MonoBehaviour
     [SerializeField] GameObject skillsScreen;
 
     public static bool AnyOpen { get; private set; }
+    public static bool InventoryOpen { get; private set; }
 
     void Start() => CloseAll();
 
@@ -46,12 +47,14 @@ public class UIScreens : MonoBehaviour
     void SetOpen(bool open)
     {
         AnyOpen = open;
+        InventoryOpen = open && inventoryScreen && inventoryScreen.activeSelf;
         Time.timeScale = open ? 0f : 1f;
     }
 
     void OnDisable()
     {
         AnyOpen = false;
+        InventoryOpen = false;
         Time.timeScale = 1f;
     }
 }

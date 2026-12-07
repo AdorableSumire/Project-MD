@@ -8,14 +8,19 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] InventorySlotUI slotPrefab;
     [SerializeField] Transform gridParent;
     [SerializeField] GameObject panel;
+    [Tooltip("Inventory slots before this index belong to the hotbar, so the bag grid starts here.")]
+    [SerializeField] int firstSlot = 5;
 
     InventorySlotUI[] slotUIs;
 
     void Start()
     {
-        slotUIs = new InventorySlotUI[inventory.SlotCount];
+        slotUIs = new InventorySlotUI[Mathf.Max(0, inventory.SlotCount - firstSlot)];
         for (int i = 0; i < slotUIs.Length; i++)
+        {
             slotUIs[i] = Instantiate(slotPrefab, gridParent);
+            slotUIs[i].Bind(inventory, firstSlot + i);
+        }
 
         inventory.OnChanged += Refresh;
         Refresh();
@@ -29,7 +34,7 @@ public class InventoryUI : MonoBehaviour
     void Refresh()
     {
         for (int i = 0; i < slotUIs.Length; i++)
-            slotUIs[i].Set(inventory.Get(i));
+            slotUIs[i].Set(inventory.Get(firstSlot + i));
     }
 
     // Kept for InventoryToggleInput; routes through UIScreens so pausing stays consistent.
