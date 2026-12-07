@@ -12,6 +12,9 @@ public class PlayerAnimator : MonoBehaviour
 
     [SerializeField] Animator animator;
     [SerializeField] SpriteRenderer sprite;
+    [Tooltip("Mirrored with a negative X scale to face right. Use a parent of the animated sprite, " +
+             "because shader-graph materials (like ShadowLit) ignore SpriteRenderer.flipX.")]
+    [SerializeField] Transform flipRoot;
     [SerializeField] PlayerMovement3D mover;
     [SerializeField] ToolWheelUI toolWheel;
     [Tooltip("Animator states with this tag lock movement while they play.")]
@@ -33,10 +36,22 @@ public class PlayerAnimator : MonoBehaviour
 
         Vector3 input = mover ? mover.MoveInput : Vector3.zero;
         animator.SetFloat(SpeedId, busy ? 0f : input.magnitude);
-        if (sprite && Mathf.Abs(input.x) > 0.01f) sprite.flipX = input.x > 0f;
+        if (Mathf.Abs(input.x) > 0.01f) Face(input.x > 0f);
 
         if (!busy && !PlayerMovement3D.InputBlocked && UsePressed())
             UseTool();
+    }
+
+    // The art faces left; facing right mirrors it.
+    public void Face(bool right)
+    {
+        if (flipRoot)
+        {
+            var s = flipRoot.localScale;
+            s.x = Mathf.Abs(s.x) * (right ? -1f : 1f);
+            flipRoot.localScale = s;
+        }
+        else if (sprite) sprite.flipX = right;
     }
 
     public bool IsBusy
