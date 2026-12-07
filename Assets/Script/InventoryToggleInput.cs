@@ -8,7 +8,7 @@ public class InventoryToggleInput : MonoBehaviour
     void Update()
     {
         var kb = Keyboard.current;
-        if (kb != null && kb.tabKey.wasPressedThisFrame)
+        if (kb != null && !GameMenu.Paused && kb.tabKey.wasPressedThisFrame)
             ui.Toggle();
     }
 }

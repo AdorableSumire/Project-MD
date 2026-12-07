@@ -17,12 +17,15 @@ public class PlayerAnimator : MonoBehaviour
     [SerializeField] Transform flipRoot;
     [SerializeField] PlayerMovement3D mover;
     [SerializeField] ToolWheelUI toolWheel;
+    [Tooltip("Applies the tool to whatever is in front of the player when the swing lands.")]
+    [SerializeField] ToolUser toolUser;
     [Tooltip("Animator states with this tag lock movement while they play.")]
     [SerializeField] string actionTag = "Action";
 
     void Reset()
     {
         mover = GetComponent<PlayerMovement3D>();
+        toolUser = GetComponent<ToolUser>();
         animator = GetComponentInChildren<Animator>();
         if (animator) sprite = animator.GetComponent<SpriteRenderer>();
     }
@@ -77,7 +80,9 @@ public class PlayerAnimator : MonoBehaviour
     {
         var tool = toolWheel ? toolWheel.SelectedTool : null;
         string trigger = tool ? TriggerFor(tool.id) : null;
-        if (trigger != null) animator.SetTrigger(trigger);
+        if (trigger == null) return;
+        animator.SetTrigger(trigger);
+        if (toolUser) toolUser.Use(tool);
     }
 
     static string TriggerFor(string id) => id switch

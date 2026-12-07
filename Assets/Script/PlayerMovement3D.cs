@@ -7,8 +7,11 @@ public class PlayerMovement3D : MonoBehaviour
     public float movespeed = 5f;
     private Rigidbody rb;
     private Vector3 movement;
+    private RigidbodyConstraints baseConstraints;
 
-    public static bool InputBlocked => DialogueUI.IsOpen || ChoiceUI.IsOpen || UIScreens.AnyOpen;
+    const RigidbodyConstraints LockXZ = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ;
+
+    public static bool InputBlocked => DialogueUI.IsOpen || ChoiceUI.IsOpen || UIScreens.AnyOpen || GameMenu.Paused;
 
     // Set false by PlayerAnimator while a tool animation plays.
     [HideInInspector] public bool canMove = true;
@@ -19,6 +22,7 @@ public class PlayerMovement3D : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        baseConstraints = rb.constraints & ~LockXZ;
     }
 
     void Update()
@@ -32,8 +36,17 @@ public class PlayerMovement3D : MonoBehaviour
         if (kb.wKey.isPressed || kb.upArrowKey.isPressed) movement.z += 1;
     }
 
+    // The player only ever moves from WASD/arrow input. Velocity is set every physics step,
+    // so bumps never leave the player drifting, and with no input X/Z are frozen so
+    // nothing (NPCs, rocks, physics push-out) can shove the player around.
     void FixedUpdate()
     {
-        rb.MovePosition(rb.position + movement.normalized * movespeed * Time.fixedDeltaTime);
+        bool moving = movement.sqrMagnitude > 0.0001f;
+        rb.constraints = moving ? baseConstraints : baseConstraints | LockXZ;
+
+        Vector3 v = moving ? movement.normalized * movespeed : Vector3.zero;
+        v.y = rb.linearVelocity.y;
+        rb.linearVelocity = v;
+        rb.angularVelocity = Vector3.zero;
     }
 }

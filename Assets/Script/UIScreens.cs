@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Tab = inventory, K = skills, Esc = close. Pauses the game while a screen is open.
+// Tab = inventory, K = skills (Esc is handled by GameMenu: it closes these first). Pauses the game while a screen is open.
 public class UIScreens : MonoBehaviour
 {
     [SerializeField] GameObject inventoryScreen;
@@ -15,10 +15,9 @@ public class UIScreens : MonoBehaviour
     void Update()
     {
         var kb = Keyboard.current;
-        if (kb == null || DialogueUI.IsOpen || ChoiceUI.IsOpen) return;
+        if (kb == null || DialogueUI.IsOpen || ChoiceUI.IsOpen || GameMenu.Paused) return;
         if (kb.tabKey.wasPressedThisFrame) Toggle(inventoryScreen);
         if (kb.kKey.wasPressedThisFrame) Toggle(skillsScreen);
-        if (kb.escapeKey.wasPressedThisFrame) CloseAll();
     }
 
     public void Toggle(GameObject screen)
