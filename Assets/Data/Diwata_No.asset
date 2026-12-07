@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   speaker: {fileID: 11400000, guid: fb7936e3cf8eae64898772fefce1a44b, type: 2}
   lines:
-  - I see... Perhaps another day, then. Walk safely.
+  - I am the Diwata of this forest. Kumalma, Let me take care of you.

@@ -17,7 +17,15 @@ public class Inventory : MonoBehaviour
     public event System.Action OnChanged;
     public int SlotCount => slotCount;
 
-    void Awake() => slots = new ItemStack[slotCount];
+    [SerializeField] ItemStack[] startingItems;
+
+    void Awake()
+    {
+        slots = new ItemStack[slotCount];
+        if (startingItems != null)
+            foreach (var s in startingItems)
+                if (s != null && s.item != null && s.count > 0) Add(s.item, s.count);
+    }
 
     public ItemStack Get(int i) => slots[i];
 

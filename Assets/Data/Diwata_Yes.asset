@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   speaker: {fileID: 11400000, guid: fb7936e3cf8eae64898772fefce1a44b, type: 2}
   lines:
-  - Wonderful! Take care of the land, and it will take care of you.
+  - Kumalma, Let me take care of you.

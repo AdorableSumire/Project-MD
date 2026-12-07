@@ -10,6 +10,12 @@ public class PlayerMovement3D : MonoBehaviour
 
     public static bool InputBlocked => DialogueUI.IsOpen || ChoiceUI.IsOpen || UIScreens.AnyOpen;
 
+    // Set false by PlayerAnimator while a tool animation plays.
+    [HideInInspector] public bool canMove = true;
+
+    // Current input direction (x = left/right, z = up/down), read by PlayerAnimator.
+    public Vector3 MoveInput => movement;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -19,7 +25,7 @@ public class PlayerMovement3D : MonoBehaviour
     {
         movement = Vector3.zero;
         var kb = Keyboard.current;
-        if (kb == null || InputBlocked) return;
+        if (kb == null || InputBlocked || !canMove) return;
         if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) movement.x -= 1;
         if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) movement.x += 1;
         if (kb.sKey.isPressed || kb.downArrowKey.isPressed) movement.z -= 1;

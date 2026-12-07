@@ -15,5 +15,5 @@ MonoBehaviour:
   id: pickaxe
   displayname: Iron Pickaxe
   description: A Iron Pickaxe
-  icon: {fileID: 3060798628840084333, guid: 9a39de2b32eced74d977f937a58ce0da, type: 3}
+  icon: {fileID: 21300000, guid: afaa98e1f96017743bea5c8a8562c290, type: 3}
   maxStack: 1

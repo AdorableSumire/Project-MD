@@ -28,6 +28,14 @@ public class UIScreens : MonoBehaviour
         SetOpen(open);
     }
 
+    // Opens a screen without toggling (used by the tab buttons).
+    public void Show(GameObject screen)
+    {
+        CloseAll();
+        screen.SetActive(true);
+        SetOpen(true);
+    }
+
     public void CloseAll()
     {
         if (inventoryScreen) inventoryScreen.SetActive(false);
