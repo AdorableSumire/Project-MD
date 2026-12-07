@@ -1,5 +1,4 @@
 using System;
-using Unity.AppUI.Redux;
 using UnityEngine;
 
 [Serializable]
@@ -16,7 +15,7 @@ public class Inventory : MonoBehaviour
     ItemStack[] slots;
 
     public event System.Action OnChanged;
-    public int SlotCount => SlotCount;
+    public int SlotCount => slotCount;
 
     void Awake() => slots = new ItemStack[slotCount];
 

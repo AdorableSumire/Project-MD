@@ -1,6 +1,7 @@
-using UnityEditor.SceneManagement;
 using UnityEngine;
 
+// Builds the inventory grid and keeps it in sync with the Inventory.
+// Opening/closing the screen is handled by UIScreens (Tab).
 public class InventoryUI : MonoBehaviour
 {
     [SerializeField] Inventory inventory;
@@ -18,7 +19,6 @@ public class InventoryUI : MonoBehaviour
 
         inventory.OnChanged += Refresh;
         Refresh();
-        panel.SetActive(false);
     }
 
     void OnDestroy()
@@ -30,12 +30,12 @@ public class InventoryUI : MonoBehaviour
     {
         for (int i = 0; i < slotUIs.Length; i++)
             slotUIs[i].Set(inventory.Get(i));
-    }    
+    }
 
+    // Kept for InventoryToggleInput; routes through UIScreens so pausing stays consistent.
     public void Toggle()
     {
-        bool open = !panel.activeSelf;
-        panel.SetActive(open);
-        Time.timeScale = open ? 0f : 1f;
-    }    
+        var screens = FindAnyObjectByType<UIScreens>();
+        if (screens && panel) screens.Toggle(panel);
+    }
 }

@@ -4,11 +4,9 @@ using UnityEngine;
 public class CameraDebugger : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private void Stanrt()
+    private void Start()
     {
-        
-        
-        if (TryGetComponent<Camera>(out Camera cam))
+        if (!TryGetComponent<Camera>(out Camera cam))
         {
             Debug.LogError("No Camera component on " + gameObject.name);
             return;
